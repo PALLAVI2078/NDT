@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Company Setup - Simco NDT Demo</title>
+  <link rel="stylesheet" href="style.css" />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  />
+  
+</head>
+<body class="dashboard-page">
+  <div class="app-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="brand-wrap">
+          <img src="logo.png" alt="Logo" class="side-logo" />
+          <div class="brand-text">
+            <h3>NDT CERTIFICATION</h3>
+            <p>TRACKING</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-section-title">COMPANY</div>
+      <ul class="sidebar-menu">
+        <li><button class="menu-btn" data-menu="Dashboard"><i class="fa-solid fa-border-all"></i> Dashboard</button></li>
+        <li><button class="menu-btn active" data-menu="Company Setup"><i class="fa-regular fa-building"></i> Company Setup</button></li>
+        <li><button class="menu-btn" data-menu="Personnel"><i class="fa-regular fa-user"></i> Personnel</button></li>
+        <li><button class="menu-btn" data-menu="Department Master"><i class="fa-regular fa-building-columns"></i> Department Master</button></li>
+        <li><button class="menu-btn" data-menu="Certificates"><i class="fa-regular fa-id-badge"></i> Certificates</button></li>
+      </ul>
+
+      <div class="menu-section-title">ADMIN</div>
+      <ul class="sidebar-menu">
+        <li><button class="menu-btn" data-menu="Command Center"><i class="fa-solid fa-grip"></i> Command Center</button></li>
+        <li><button class="menu-btn" data-menu="Company Management"><i class="fa-regular fa-building"></i> Company Management</button></li>
+        <li><button class="menu-btn" data-menu="System Email Setup"><i class="fa-regular fa-envelope"></i> System Email Setup</button></li>
+        <li><button class="menu-btn" data-menu="User Management"><i class="fa-regular fa-user"></i> User Management</button></li>
+        <li><button class="menu-btn" data-menu="Role Management"><i class="fa-regular fa-gear"></i> Role Management</button></li>
+        <li><button class="menu-btn" data-menu="Notification Center"><i class="fa-regular fa-bell"></i> Notification Center</button></li>
+        <li><button class="menu-btn" data-menu="Log Viewer"><i class="fa-solid fa-wave-square"></i> Log Viewer</button></li>
+      </ul>
+    </aside>
+
+    <!-- Main -->
+    <main class="main-area">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="collapse-btn" id="collapseBtn">
+            <i class="fa-solid fa-angle-left"></i>
+          </button>
+         <h1 id="companyPageTitle">Company Setup - Simco NDT Demo</h1>
+        </div>
+
+        <div class="topbar-right">
+          <select id="companySwitch">
+            <option>Switch Company</option>
+            <option>Simco NDT Demo</option>
+            <option>Sharp NDE LLC</option>
+          </select>
+
+          <div class="profile-badge">
+            <span class="profile-circle">N</span>
+            <span>NDT</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <!-- Tabs -->
+        <div class="tabs-card">
+          <button class="tab-btn active" data-tab="profile">
+            <i class="fa-regular fa-building"></i>
+            <span>Profile</span>
+          </button>
+          <button class="tab-btn" data-tab="documents">
+            <i class="fa-regular fa-file-lines"></i>
+            <span>Documents & Forms</span>
+          </button>
+          <button class="tab-btn" data-tab="methods">
+            <i class="fa-regular fa-sun"></i>
+            <span>Methods & Levels</span>
+          </button>
+          <button class="tab-btn" data-tab="exams">
+            <i class="fa-regular fa-award"></i>
+            <span>Exams</span>
+          </button>
+          <button class="tab-btn" data-tab="signatures">
+            <i class="fa-regular fa-pen-to-square"></i>
+            <span>Signatures</span>
+          </button>
+          <button class="tab-btn" data-tab="email">
+            <i class="fa-regular fa-envelope"></i>
+            <span>Email Setup</span>
+          </button>
+          <button class="tab-btn" data-tab="alerts">
+            <i class="fa-regular fa-bell"></i>
+            <span>Alerts</span>
+          </button>
+        </div>
+
+        <!-- Profile Tab -->
+        <section class="tab-content active" id="profile">
+          <div class="main-card">
+            <div class="profile-top">
+              <div class="profile-image-box">
+  <div class="company-logo-preview">
+    
+    <img src="logo.png" alt="Company Logo" id="companyLogoPreview"/>
+     
+  </div>
+
+  <input type="file" id="logoUpload" accept="image/*" hidden />
+  <button class="change-logo-btn" id="changeLogoBtn">
+    
+    <span>Change Logo</span>
+  </button>
+</div>
+              <div class="company-info-grid">
+                <div class="info-item">
+  <i class="fa-solid fa-location-dot"></i>
+  <div>
+    <small>Address</small>
+    <strong id="displayAddress">123 Demo St</strong>
+  </div>
+</div>
+
+<div class="info-item">
+  <i class="fa-regular fa-envelope"></i>
+  <div>
+    <small>Primary Contact Email</small>
+    <strong id="displayEmail">admin@simcondt.com</strong>
+  </div>
+</div>
+
+<div class="info-item">
+  <i class="fa-solid fa-phone"></i>
+  <div>
+    <small>Primary Contact Phone</small>
+    <strong id="displayPhone">N/A</strong>
+  </div>
+</div>
+              </div>
+
+              <div class="profile-edit-wrap">
+                <button class="outline-btn" id="editProfileBtn">
+                  <i class="fa-regular fa-pen-to-square"></i> Edit Profile
+                </button>
+              </div>
+            </div>
+
+            <div class="locations-card">
+              <div class="locations-header">
+                <div>
+                  <h2>Locations</h2>
+                  <p>Manage physical office and testing site locations.</p>
+                </div>
+                <button class="orange-btn" id="addLocationBtn">
+                  <i class="fa-solid fa-plus"></i> Add New
+                </button>
+              </div>
+
+              <div class="location-table">
+                <div class="table-head">
+                  <span>Name</span>
+                  <span>Address</span>
+                  <span>Actions</span>
+                </div>
+                <div class="table-body" id="locationList"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Other Tabs -->
+        <section class="tab-content" id="documents">
+  <div class="main-card">
+    <div class="documents-wrapper">
+      <div class="documents-header">
+        <h2>Documents & Forms</h2>
+        <p>Manage Company Documents and Forms</p>
+      </div>
+
+      <div class="documents-box">
+        <div class="documents-layout">
+
+          <!-- Left Folder Panel -->
+          <div class="folder-panel">
+            <div class="folder-panel-top">
+              <h3>Folders</h3>
+              <input type="text" id="folderSearch" placeholder="Search..." />
+            </div>
+
+            <div class="folder-list" id="folderList">
+              <button class="folder-item active" data-folder="Root">
+                <i class="fa-solid fa-folder"></i> Root
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Content Panel -->
+          <div class="file-panel">
+            <div class="file-panel-top">
+              <strong id="currentFolderTitle">Root</strong>
+
+              <div class="file-toolbar">
+                <button class="toolbar-btn" id="listViewBtn" title="List View">
+                  <i class="fa-solid fa-list"></i>
+                </button>
+
+                <button class="toolbar-btn" id="gridViewBtn" title="Grid View">
+                  <i class="fa-solid fa-border-all"></i>
+                </button>
+
+                <button class="toolbar-btn" id="newFolderBtn" title="New Folder">
+                  <i class="fa-regular fa-folder-open"></i>
+                </button>
+
+                <button class="toolbar-btn active orange-tool" id="newFileBtn" title="New File">
+                  <i class="fa-regular fa-file"></i>
+                </button>
+
+                <button class="toolbar-btn" id="uploadBtn" title="Upload">
+                  <i class="fa-solid fa-folder-plus"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="file-panel-body" id="filePanelBody">
+              <div class="empty-folder" id="emptyFolderState">
+                <i class="fa-regular fa-folder-open"></i>
+                <h3>This folder is empty</h3>
+                <p>
+                  Folders and files can be dragged and dropped here specifically for the selected folder.
+                </p>
+                <small>(Max size: 100MB)</small>
+              </div>
+
+              <div class="file-items list-view" id="fileItems" style="display:none;"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+        <section class="tab-content" id="methods">
+  <div class="main-card">
+    <div class="methods-wrapper">
+      <div class="methods-header">
+        <div>
+          <h2>Methods & Levels</h2>
+          <p>Define NDT methods and their associated certification levels.</p>
+        </div>
+
+        <button class="orange-btn" id="addMethodBtn">
+          <i class="fa-solid fa-plus"></i> Add New Method
+        </button>
+      </div>
+
+      <div class="methods-filter-box">
+        <div class="methods-filter-grid">
+          <div class="methods-filter-item">
+            <label for="methodNameSearch">Method Name</label>
+            <input type="text" id="methodNameSearch" placeholder="Search by name..." />
+          </div>
+
+          <div class="methods-filter-item">
+            <label for="techniqueSearch">Technique</label>
+            <input type="text" id="techniqueSearch" placeholder="Search by technique..." />
+          </div>
+
+          <div class="methods-filter-item">
+            <label for="levelSearch">Level</label>
+            <input type="text" id="levelSearch" placeholder="Search by level..." />
+          </div>
+        </div>
+      </div>
+
+      <div class="methods-table-wrap">
+        <div class="methods-table-head">
+          <span>Method Name</span>
+          <span>Technique</span>
+          <span>Abbreviation</span>
+          <span>Available Levels</span>
+          <span>Actions</span>
+        </div>
+
+        <div class="methods-table-body" id="methodsTableBody">
+          <div class="empty-row">No methods found.</div>
+        </div>
+      </div>
+
+      <div class="methods-footer">
+        <div class="methods-footer-left">
+          <span id="methodsCountText">Showing 1 to 0 of 0 results</span>
+
+          <label for="showCountSelect">Show:</label>
+          <select id="showCountSelect">
+            <option selected>10</option>
+            <option>25</option>
+            <option>50</option>
+          </select>
+        </div>
+
+        <div class="methods-footer-right">
+          <button class="pagination-btn" id="prevMethodBtn">
+            <i class="fa-solid fa-angle-left"></i> Previous
+          </button>
+          <button class="pagination-btn" id="nextMethodBtn">
+            Next <i class="fa-solid fa-angle-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+        <section class="tab-content" id="exams">
+  <div class="main-card">
+    <div class="exams-wrapper">
+      <div class="exams-inner-card">
+        <div class="exams-header">
+          <div>
+            <h2>Exam Types</h2>
+            <p>Define exam types and their scoring eligibility.</p>
+          </div>
+
+          <button class="orange-btn" id="addExamBtn">
+            <i class="fa-solid fa-plus"></i> Add New
+          </button>
+        </div>
+
+        <div class="exams-table-wrap">
+          <div class="exams-table-head">
+            <span>Name</span>
+            <span>Pass Marks (%)</span>
+            <span>Scoring Details</span>
+            <span>Actions</span>
+          </div>
+
+          <div class="exams-table-body" id="examsTableBody">
+            <div class="empty-row">No exam types found.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+        <section class="tab-content" id="signatures">
+  <div class="main-card">
+    <div class="signatures-wrapper">
+      <div class="signatures-inner-card">
+        <div class="signatures-header">
+          <div>
+            <h2>Authorized Signatures</h2>
+            <p>Manage authorized signatures for document verification.</p>
+          </div>
+
+          <button class="orange-btn" id="addSignatureBtn">
+            <i class="fa-solid fa-plus"></i> Add New
+          </button>
+        </div>
+
+        <div class="signatures-table-wrap">
+          <div class="signatures-table-head">
+            <span>Name</span>
+            <span>Examiner Level</span>
+            <span>Signature</span>
+            <span>Actions</span>
+          </div>
+
+          <div class="signatures-table-body" id="signaturesTableBody">
+            <div class="empty-row">No signatures found.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+        <section class="tab-content" id="email">
+  <div class="main-card">
+    <div class="email-setup-wrapper">
+      <div class="email-setup-card">
+        <div class="email-setup-head">
+          <div class="email-setup-title">
+            <i class="fa-regular fa-envelope"></i>
+            <div>
+              <h2>Email SMTP Setup</h2>
+              <p>Configure your company's email server settings for sending notifications.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="email-setup-body">
+          <div class="email-form-block">
+            <label class="email-label">Authentication Method</label>
+
+            <div class="auth-tabs">
+              <button type="button" class="auth-tab-btn active" data-auth="basic">Basic SMTP (Quickest)</button>
+              <button type="button" class="auth-tab-btn" data-auth="oauth2">OAuth2 SMTP</button>
+              <button type="button" class="auth-tab-btn" data-auth="graph">Graph API (Bypass SMTP)</button>
+            </div>
+
+            <p class="auth-help-text" id="authHelpText">
+              Works for most providers. For Office 365/Gmail, you'll need an 'App Password'.
+            </p>
+          </div>
+
+          <div class="email-form-grid">
+            <div class="email-form-block">
+              <label class="email-label" for="smtpHost">
+                <i class="fa-solid fa-server"></i> SMTP Host
+              </label>
+              <input type="text" id="smtpHost" placeholder="e.g. smtp.office365.com" />
+            </div>
+
+            <div class="email-form-block">
+              <label class="email-label" for="smtpPort">SMTP Port</label>
+              <input type="number" id="smtpPort" value="587" />
+            </div>
+
+            <div class="email-form-block">
+              <label class="email-label" for="smtpUsername">
+                <i class="fa-regular fa-envelope"></i> Email Address (Username)
+              </label>
+              <input type="email" id="smtpUsername" value="admin@simcondt.com" />
+            </div>
+
+            <div class="email-form-block">
+              <label class="email-label" for="smtpPassword">
+                <i class="fa-solid fa-key"></i> Password / App Password
+              </label>
+              <input type="password" id="smtpPassword" value="1234567890" />
+              <p class="field-help-text">
+                For Office 365/Gmail, use an App Password if MFA is on.
+              </p>
+            </div>
+
+            <div class="email-form-block">
+              <label class="email-label" for="fromEmail">From Email (Display)</label>
+              <input type="email" id="fromEmail" placeholder="notifications@yourcompany.com" />
+            </div>
+
+            <div class="email-form-block">
+              <label class="email-label" for="fromName">From Name (Display)</label>
+              <input type="text" id="fromName" value="NDT Notifications" />
+            </div>
+          </div>
+
+          <div class="ssl-box">
+            <label class="ssl-label">
+              <input type="checkbox" id="useSslTls" />
+              <span>Use SSL/TLS (Port 465)</span>
+            </label>
+          </div>
+
+          <p class="field-help-text ssl-help">
+            Leave unchecked for Port 587 (STARTTLS).
+          </p>
+
+          <div class="verify-email-box">
+            <div class="verify-email-title">
+              <i class="fa-regular fa-envelope"></i>
+              <h3>Verify Email Delivery</h3>
+            </div>
+
+            <div class="email-form-block">
+              <label class="email-label small-label" for="testRecipientEmail">Recipient Email for Test</label>
+
+              <div class="verify-row">
+                <input
+                  type="email"
+                  id="testRecipientEmail"
+                  placeholder="Enter email to receive test message"
+                />
+                <button type="button" class="verify-btn" id="sendTestBtn">
+                  <i class="fa-regular fa-envelope"></i> Send Test Email
+                </button>
+              </div>
+
+              <p class="field-help-text">
+                This will send a real test email using the settings configured above (even if unsaved).
+              </p>
+            </div>
+          </div>
+
+          <div class="email-bottom-actions">
+            <button type="button" class="outline-email-btn" id="testConnectionBtn">
+              <i class="fa-solid fa-server"></i> Test Connection
+            </button>
+
+            <button type="button" class="orange-btn email-save-config-btn" id="saveEmailBtn">
+              <i class="fa-regular fa-floppy-disk"></i> Save Configuration
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+        <section class="tab-content" id="alerts">
+  <div class="main-card">
+    <div class="alerts-wrapper">
+      <div class="alerts-card">
+        <div class="alerts-header">
+          <div class="alerts-title">
+            <i class="fa-regular fa-bell"></i>
+            <div>
+              <h2>Automated Alerts</h2>
+              <p>Configure automated email reminders based on certification and eye exam expiries.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="alerts-body">
+          <div class="schedule-box">
+            <div class="schedule-title">
+              <i class="fa-regular fa-clock"></i>
+              <h3>Daily Check Schedule</h3>
+            </div>
+
+            <div class="schedule-row">
+              <div class="schedule-input-wrap">
+                <label for="dailyCheckTime">Run daily at</label>
+                <div class="time-input-box">
+                  <input type="time" id="dailyCheckTime" value="01:00" />
+                  <i class="fa-regular fa-clock"></i>
+                </div>
+              </div>
+
+              <button type="button" class="orange-btn schedule-btn" id="updateScheduleBtn">
+                <i class="fa-regular fa-floppy-disk"></i> Update Schedule
+              </button>
+            </div>
+
+            <p class="schedule-help-text">
+              <i class="fa-regular fa-clock"></i>
+              The system will check for expiring items once every 24 hours at the specified time.
+            </p>
+          </div>
+
+          <div class="alerts-template-header">
+            <div>
+              <h3>Email Alerts & Templates</h3>
+            </div>
+
+            <button type="button" class="orange-btn" id="addAlertTemplateBtn">
+              <i class="fa-solid fa-plus"></i> Add New Template
+            </button>
+          </div>
+
+          <div class="alerts-table-wrap">
+            <div class="alerts-table-head">
+              <span>Template Type</span>
+              <span>Milestone</span>
+              <span>Recipients</span>
+              <span>Subject</span>
+              <span>Actions</span>
+            </div>
+
+            <div class="alerts-table-body" id="alertsTableBody">
+              <div class="alerts-empty-state">
+                <i class="fa-regular fa-bell"></i>
+                <p>No automated alerts configured yet.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+        <div class="support-box">
+          <i class="fa-regular fa-envelope"></i>
+          <span>For assistance, please email <b>support@sharpnde.com</b></span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal -->
+<!-- Edit Company Modal -->
+<div class="modal" id="editCompanyModal">
+  <div class="modal-box large-modal">
+    <div class="modal-header custom-modal-header">
+      <div>
+        <h2>Edit Company Details</h2>
+        <p>Update company information.</p>
+      </div>
+      <button class="close-modal" id="closeEditCompanyModal">&times;</button>
+    </div>
+
+    <div class="modal-body form-modal-body">
+      <div class="modal-form-group">
+        <label for="companyNameInput">Company Name</label>
+        <input type="text" id="companyNameInput" value="Simco NDT Demo" />
+      </div>
+
+      <div class="modal-form-group">
+        <label for="companyAddressInput">Address</label>
+        <textarea id="companyAddressInput" rows="4">123 Demo St</textarea>
+      </div>
+
+      <div class="modal-form-group">
+        <label for="companyEmailInput">Primary Contact Email</label>
+        <input type="email" id="companyEmailInput" value="admin@simcondt.com" />
+      </div>
+
+      <div class="modal-form-group">
+        <label for="companyPhoneInput">Primary Contact Phone</label>
+        <input type="text" id="companyPhoneInput" value="" />
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="cancel-btn" id="cancelEditCompanyBtn">Cancel</button>
+      <button class="orange-btn save-btn" id="saveCompanyBtn">
+        <i class="fa-regular fa-floppy-disk"></i> Save Changes
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Location Modal -->
+<div class="modal" id="addLocationModal">
+  <div class="modal-box medium-modal">
+    <div class="modal-header custom-modal-header">
+      <div>
+        <h2>Add New Location</h2>
+        <p>Create a new company location.</p>
+      </div>
+      <button class="close-modal" id="closeAddLocationModal">&times;</button>
+    </div>
+
+    <div class="modal-body form-modal-body">
+      <div class="modal-form-group">
+        <label for="locationNameInput">Location Name</label>
+        <input type="text" id="locationNameInput" placeholder="e.g. Houston Main Office" />
+      </div>
+
+      <div class="modal-form-group">
+        <label for="locationAddressInput">Address</label>
+        <textarea id="locationAddressInput" rows="4" placeholder="e.g. 123 Industrial Way, Houston, TX"></textarea>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="cancel-btn" id="cancelAddLocationBtn">Cancel</button>
+      <button class="orange-btn save-btn" id="saveLocationBtn">
+        <i class="fa-regular fa-floppy-disk"></i> Save Location
+      </button>
+    </div>
+  </div>
+</div>
+<!-- New Folder Modal -->
+<div class="modal" id="newFolderModal">
+  <div class="modal-box medium-modal">
+    <div class="modal-header custom-modal-header">
+      <div>
+        <h2>Create Folder</h2>
+        <p>Add a new folder inside the selected folder.</p>
+      </div>
+      <button class="close-modal" id="closeNewFolderModal">&times;</button>
+    </div>
+
+    <div class="modal-body form-modal-body">
+      <div class="modal-form-group">
+        <label for="newFolderNameInput">Folder Name</label>
+        <input type="text" id="newFolderNameInput" placeholder="Enter folder name" />
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="cancel-btn" id="cancelNewFolderBtn">Cancel</button>
+      <button class="orange-btn save-btn" id="saveNewFolderBtn">
+        <i class="fa-regular fa-floppy-disk"></i> Save Folder
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- New File Modal -->
+<div class="modal" id="newFileModal">
+  <div class="modal-box medium-modal">
+    <div class="modal-header custom-modal-header">
+      <div>
+        <h2>Create File</h2>
+        <p>Add a file name to the selected folder.</p>
+      </div>
+      <button class="close-modal" id="closeNewFileModal">&times;</button>
+    </div>
+
+    <div class="modal-body form-modal-body">
+      <div class="modal-form-group">
+        <label for="newFileNameInput">File Name</label>
+        <input type="text" id="newFileNameInput" placeholder="Enter file name" />
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="cancel-btn" id="cancelNewFileBtn">Cancel</button>
+      <button class="orange-btn save-btn" id="saveNewFileBtn">
+        <i class="fa-regular fa-floppy-disk"></i> Save File
+      </button>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="hiddenFileUpload" hidden />
+<!-- Add Method Modal -->
+<div class="modal" id="addMethodModal">
+  <div class="modal-box large-modal">
+    <div class="modal-header custom-modal-header">
+      <div>
+        <h2>Add New Method</h2>
+        <p>Configure a new NDT testing method.</p>
+      </div>
+      <button class="close-modal" id="closeAddMethodModal">&times;</button>
+    </div>
+
+    <div class="modal-body form-modal-body">
+      <div class="modal-form-group">
+        <label for="methodNameInput">Method Name</label>
+        <input type="text" id="methodNameInput" placeholder="e.g. Ultrasonic Testing" />
+      </div>
+
+      <div class="modal-form-group">
+        <label for="methodTechniqueInput">Technique</label>
+        <input type="text" id="methodTechniqueInput" placeholder="e.g. Pulse Echo" />
+      </div>
+
+      <div class="modal-form-group">
+        <label for="methodAbbreviationInput">Abbreviation</label>
+        <input type="text" id="methodAbbreviationInput" placeholder="e.g. UT" />
+      </div>
+
+      <div class="checkbox-row">
+        <label class="custom-check">
+          <input type="checkbox" id="excludeCertificateInput" />
+          <span>Exclude from Certificate Generation</span>
+        </label>
+      </div>
+
+      <div class="checkbox-row">
+        <label class="custom-check blue-link-check">
+          <input type="checkbox" id="excludeCompositeInput" />
+          <span>Exclude Composite Score</span>
+        </label>
+      </div>
+
+      <div class="modal-form-group">
+        <label for="methodLevelInput">Available Levels</label>
+        <div class="level-add-row">
+          <input type="text" id="methodLevelInput" placeholder="Add level (e.g. Level IV)" />
+          <button type="button" class="level-add-btn" id="addLevelChipBtn">
+            <i class="fa-solid fa-plus"></i> Add
+          </button>
+        </div>
+
+        <div class="level-chip-list" id="levelChipList"></div>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="cancel-btn" id="cancelAddMethodBtn">Cancel</button>
+      <button class="orange-btn save-btn" id="saveMethodBtn">
+        <i class="fa-regular fa-floppy-disk"></i> Save Method
+      </button>
+    </div>
+  </div>
+</div>
+<!-- Add Exam Modal -->
+<div class="modal" id="addExamModal">
+  <div class="modal-box medium-modal">
+    <div class="modal-header custom-modal-header">
+      <div>
+        <h2>Add New Exam Type</h2>
+        <p>Create a new exam type configuration.</p>
+      </div>
+      <button class="close-modal" id="closeAddExamModal">&times;</button>
+    </div>
+
+    <div class="modal-body form-modal-body">
+      <div class="modal-form-group">
+        <label for="examNameInput">Name *</label>
+        <input type="text" id="examNameInput" placeholder="e.g. General" />
+      </div>
+
+      <div class="modal-form-group">
+        <label for="examPassMarksInput">Pass Marks (%) *</label>
+        <input type="number" id="examPassMarksInput" placeholder="e.g. 70" />
+      </div>
+
+      <div class="modal-form-group">
+        <label for="examScoringDetailsInput">Scoring Details</label>
+        <textarea
+          id="examScoringDetailsInput"
+          rows="4"
+          placeholder="Enter details about scoring criteria..."
+        ></textarea>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="cancel-btn" id="cancelAddExamBtn">Cancel</button>
+      <button class="orange-btn save-btn" id="saveExamBtn">
+        <i class="fa-regular fa-floppy-disk"></i> Save Exam
+      </button>
+    </div>
+  </div>
+</div>
+<!-- Add Signature Modal -->
+<div class="modal" id="addSignatureModal">
+  <div class="modal-box medium-modal">
+    <div class="modal-header custom-modal-header">
+      <div>
+        <h2>Add New Signature</h2>
+        <p>Register a new authorized examiner signature.</p>
+      </div>
+      <button class="close-modal" id="closeAddSignatureModal">&times;</button>
+    </div>
+
+    <div class="modal-body form-modal-body">
+      <div class="modal-form-group">
+        <label for="signatureNameInput">Name *</label>
+        <input type="text" id="signatureNameInput" placeholder="e.g. John Doe" />
+      </div>
+
+      <div class="modal-form-group">
+        <label for="signatureLevelInput">Examiner Level / Title</label>
+        <input type="text" id="signatureLevelInput" placeholder="e.g. ASNT Level III" />
+      </div>
+
+      <div class="modal-form-group">
+        <label>Signature Image *</label>
+
+        <input type="file" id="signatureImageInput" accept="image/png,image/jpeg,image/jpg" hidden />
+
+        <div class="signature-upload-box" id="signatureUploadBox">
+          <i class="fa-solid fa-arrow-up-from-bracket"></i>
+          <p>Click to upload signature image</p>
+          <small>PNG, JPG up to 2MB</small>
+        </div>
+
+        <div class="signature-preview-wrap" id="signaturePreviewWrap" style="display:none;">
+          <img id="signaturePreviewImage" src="" alt="Signature Preview" />
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="cancel-btn" id="cancelAddSignatureBtn">Cancel</button>
+      <button class="orange-btn save-btn" id="saveSignatureBtn">
+        <i class="fa-regular fa-floppy-disk"></i> Save Signature
+      </button>
+    </div>
+  </div>
+</div>
+<!-- Add Alert Template Modal -->
+<!-- Add Alert Template Modal -->
+<div class="modal" id="addAlertTemplateModal">
+  <div class="modal-box alert-large-modal">
+    <div class="modal-header alert-modal-header">
+      <h2>Add New Alert Template</h2>
+      <button class="close-modal" id="closeAlertTemplateModal">&times;</button>
+    </div>
+
+    <div class="modal-body alert-modal-scroll">
+      <div class="alert-grid">
+        <div class="modal-form-group">
+          <label for="alertTypeInput">Alert Type</label>
+          <select id="alertTypeInput">
+            <option>Certification Expiry</option>
+            <option>Eye Exam Expiry</option>
+            <option>Training Expiry</option>
+          </select>
+        </div>
+
+        <div class="modal-form-group">
+          <label for="alertDaysInput">Days Before Expiry</label>
+          <input type="number" id="alertDaysInput" value="30" />
+        </div>
+      </div>
+
+      <div class="modal-form-group">
+        <label for="alertSubjectInput">Email Subject</label>
+        <input
+          type="text"
+          id="alertSubjectInput"
+          value="Notification: Certification Expiry Reminder"
+        />
+      </div>
+
+      <div class="alert-recipient-box">
+        <label>Recipients</label>
+        <div class="alert-recipients-row">
+          <label class="alert-check-item">
+            <input type="checkbox" class="alertRecipientCheckbox" value="Personnel" checked />
+            <span>Personnel</span>
+          </label>
+
+          <label class="alert-check-item">
+            <input type="checkbox" class="alertRecipientCheckbox" value="Supervisor" checked />
+            <span>Supervisor</span>
+          </label>
+
+          <label class="alert-check-item">
+            <input type="checkbox" class="alertRecipientCheckbox" value="Admin" checked />
+            <span>Admin</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="modal-form-group">
+        <label>Email Body (Rich Text)</label>
+
+        <div class="editor-box">
+          <div class="editor-toolbar">
+            <button type="button" class="editor-tool-btn" data-command="formatBlock" data-value="p">Normal</button>
+            <button type="button" class="editor-tool-btn" data-command="bold"><b>B</b></button>
+            <button type="button" class="editor-tool-btn" data-command="italic"><i>I</i></button>
+            <button type="button" class="editor-tool-btn" data-command="underline"><u>U</u></button>
+            <button type="button" class="editor-tool-btn" data-command="createLink">
+              <i class="fa-solid fa-link"></i>
+            </button>
+            <button type="button" class="editor-tool-btn" data-command="insertUnorderedList">
+              <i class="fa-solid fa-list-ul"></i>
+            </button>
+            <button type="button" class="editor-tool-btn" data-command="insertOrderedList">
+              <i class="fa-solid fa-list-ol"></i>
+            </button>
+            <button type="button" class="editor-tool-btn" data-command="removeFormat">Tx</button>
+          </div>
+
+          <div id="alertBodyEditor" class="rich-editor-area" contenteditable="true">
+            <p>Dear {{personnel_name}},</p>
+            <p>
+              This is an automated reminder that your <b>{{item_name}}</b> is due for expiry on
+              <b>{{expiry_date}}</b>.
+            </p>
+            <p>
+              Please ensure that you initiate the renewal process soon to avoid any expiration issues.
+            </p>
+            <p>
+              <b>Details:</b><br>
+              Method: {{method}}<br>
+              Level: {{level}}<br>
+              Certificate No: {{certificate_number}}
+            </p>
+            <p>
+              Thank you,<br>
+              {{company_name}} Management
+            </p>
+          </div>
+
+          <input type="hidden" id="alertBodyInput" />
+        </div>
+      </div>
+
+      <div class="placeholders-box">
+        <h4>AVAILABLE PLACEHOLDERS:</h4>
+        <div class="placeholder-tags">
+          <span>{{personnel_name}}</span>
+          <span>{{item_name}}</span>
+          <span>{{expiry_date}}</span>
+          <span>{{company_name}}</span>
+          <span>{{certificate_number}}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer alert-footer">
+      <button class="cancel-btn" id="cancelAlertTemplateBtn">Cancel</button>
+      <button class="orange-btn save-btn" id="saveAlertTemplateBtn">Save Template</button>
+    </div>
+  </div>
+</div>
+  <script src="script.js"></script>
+</body>
+</html>
