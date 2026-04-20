@@ -8,13 +8,13 @@ document.addEventListener("DOMContentLoaded", function () {
       const passwordInput = document.getElementById("password");
       const eyeIcon = document.getElementById("eyeIcon");
 
-      if (passwordInput.type === "password") {
+      if (passwordInput && passwordInput.type === "password") {
         passwordInput.type = "text";
         if (eyeIcon) {
           eyeIcon.classList.remove("fa-eye");
           eyeIcon.classList.add("fa-eye-slash");
         }
-      } else {
+      } else if (passwordInput) {
         passwordInput.type = "password";
         if (eyeIcon) {
           eyeIcon.classList.remove("fa-eye-slash");
@@ -39,18 +39,18 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // DASHBOARD TABS
-  const tabButtons = document.querySelectorAll(".tab-btn");
-  const tabContents = document.querySelectorAll(".tab-content");
+  // COMPANY TAB BUTTONS
+  const companyTabButtons = document.querySelectorAll("#companySetupPage .tab-btn");
+  const companyTabContents = document.querySelectorAll("#companySetupPage .tab-content");
 
-  tabButtons.forEach((button) => {
+  companyTabButtons.forEach((button) => {
     button.addEventListener("click", function () {
       const targetTab = this.getAttribute("data-tab");
 
-      tabButtons.forEach((btn) => btn.classList.remove("active"));
+      companyTabButtons.forEach((btn) => btn.classList.remove("active"));
       this.classList.add("active");
 
-      tabContents.forEach((content) => content.classList.remove("active"));
+      companyTabContents.forEach((content) => content.classList.remove("active"));
 
       const selectedTab = document.getElementById(targetTab);
       if (selectedTab) {
@@ -61,12 +61,21 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // SIDEBAR BUTTONS
   const menuButtons = document.querySelectorAll(".menu-btn");
-menuButtons.forEach((button) => {
-  button.addEventListener("click", function () {
-    menuButtons.forEach((btn) => btn.classList.remove("active"));
-    this.classList.add("active");
+  menuButtons.forEach((button) => {
+    button.addEventListener("click", function () {
+      menuButtons.forEach((btn) => btn.classList.remove("active"));
+      this.classList.add("active");
+
+      const menuName = this.getAttribute("data-menu");
+
+      if (menuName === "Company Setup") {
+        showCompanySetupPage();
+      } else if (menuName === "Personnel") {
+        showPersonnelPage();
+      }
+    });
   });
-});
+
   // SWITCH COMPANY
   const companySwitch = document.getElementById("companySwitch");
   if (companySwitch) {
@@ -81,11 +90,11 @@ menuButtons.forEach((button) => {
 
   // COLLAPSE BUTTON
   const collapseBtn = document.getElementById("collapseBtn");
-if (collapseBtn) {
-  collapseBtn.addEventListener("click", function () {
-    document.querySelector(".sidebar").classList.toggle("hide-sidebar");
-  });
-}
+  if (collapseBtn) {
+    collapseBtn.addEventListener("click", function () {
+      document.querySelector(".sidebar")?.classList.toggle("hide-sidebar");
+    });
+  }
 
   // EDIT COMPANY MODAL
   const editProfileBtn = document.getElementById("editProfileBtn");
@@ -167,13 +176,8 @@ if (collapseBtn) {
         const preview = document.getElementById("companyLogoPreview");
         const sideLogo = document.querySelector(".side-logo");
 
-        if (preview) {
-          preview.src = e.target.result;
-        }
-
-        if (sideLogo) {
-          sideLogo.src = e.target.result;
-        }
+        if (preview) preview.src = e.target.result;
+        if (sideLogo) sideLogo.src = e.target.result;
       };
       reader.readAsDataURL(file);
     });
@@ -187,8 +191,9 @@ if (collapseBtn) {
   setupEmailModule();
   setupAlertsModule();
   setupRichTextEditor();
+  setupPersonnelModule();
 
-  // CLOSE MODALS ON BACKGROUND CLICK
+  // CLOSE COMPANY MODALS ON BACKGROUND CLICK
   [
     editCompanyModal,
     addLocationModal,
@@ -209,9 +214,10 @@ if (collapseBtn) {
   });
 
   renderLocations();
+  showCompanySetupPage();
 });
 
-// GLOBAL DATA
+// ========================= GLOBAL DATA =========================
 let locations = [];
 let currentFolder = "Root";
 let currentView = "list";
@@ -226,33 +232,52 @@ const documentsData = {
   Root: []
 };
 
-// COMMON
+// ========================= PAGE SWITCHING =========================
+function showCompanySetupPage() {
+  const companySetupPage = document.getElementById("companySetupPage");
+  const personnelPage = document.getElementById("personnelPage");
+  const title = document.getElementById("companyPageTitle");
+
+  if (companySetupPage) companySetupPage.style.display = "block";
+  if (personnelPage) personnelPage.classList.add("hidden");
+  if (title) title.textContent = "Company Setup - Simco NDT Demo";
+}
+
+function showPersonnelPage() {
+  const companySetupPage = document.getElementById("companySetupPage");
+  const personnelPage = document.getElementById("personnelPage");
+  const title = document.getElementById("companyPageTitle");
+
+  if (companySetupPage) companySetupPage.style.display = "none";
+  if (personnelPage) personnelPage.classList.remove("hidden");
+  if (title) title.textContent = "Personnel Information";
+
+  renderPersonnelList();
+  renderPersonnelDetails();
+}
+
+// ========================= COMMON =========================
 function openModal(modal) {
-  if (modal) {
-    modal.classList.add("show");
-  }
+  if (modal) modal.classList.add("show");
 }
 
 function closeModal(modal) {
-  if (modal) {
-    modal.classList.remove("show");
-  }
+  if (modal) modal.classList.remove("show");
 }
 
 function updateCompanyName(name) {
   const pageTitle = document.getElementById("companyPageTitle");
   const companyNameInput = document.getElementById("companyNameInput");
 
-  if (pageTitle) {
-    pageTitle.textContent = "Company Setup - " + name;
+  if (pageTitle && !document.getElementById("personnelPage")?.classList.contains("hidden")) {
+    return;
   }
 
-  if (companyNameInput) {
-    companyNameInput.value = name;
-  }
+  if (pageTitle) pageTitle.textContent = "Company Setup - " + name;
+  if (companyNameInput) companyNameInput.value = name;
 }
 
-// PROFILE
+// ========================= PROFILE =========================
 function saveCompanyDetails() {
   const companyName = document.getElementById("companyNameInput")?.value.trim() || "";
   const address = document.getElementById("companyAddressInput")?.value.trim() || "";
@@ -269,21 +294,10 @@ function saveCompanyDetails() {
   const displayEmail = document.getElementById("displayEmail");
   const displayPhone = document.getElementById("displayPhone");
 
-  if (pageTitle) {
-    pageTitle.textContent = "Company Setup - " + companyName;
-  }
-
-  if (displayAddress) {
-    displayAddress.textContent = address;
-  }
-
-  if (displayEmail) {
-    displayEmail.textContent = email;
-  }
-
-  if (displayPhone) {
-    displayPhone.textContent = phone === "" ? "N/A" : phone;
-  }
+  if (pageTitle) pageTitle.textContent = "Company Setup - " + companyName;
+  if (displayAddress) displayAddress.textContent = address;
+  if (displayEmail) displayEmail.textContent = email;
+  if (displayPhone) displayPhone.textContent = phone === "" ? "N/A" : phone;
 
   closeModal(document.getElementById("editCompanyModal"));
 }
@@ -343,7 +357,7 @@ function deleteLocation(index) {
   renderLocations();
 }
 
-// DOCUMENTS
+// ========================= DOCUMENTS =========================
 function setupDocumentsModule() {
   const newFolderBtn = document.getElementById("newFolderBtn");
   const newFileBtn = document.getElementById("newFileBtn");
@@ -426,7 +440,6 @@ function setupDocumentsModule() {
       });
 
       renderDocuments();
-
       hiddenFileUpload.value = "";
     });
   }
@@ -532,9 +545,7 @@ function openFolder(folderName) {
   currentFolder = folderName;
 
   const currentFolderTitle = document.getElementById("currentFolderTitle");
-  if (currentFolderTitle) {
-    currentFolderTitle.textContent = folderName;
-  }
+  if (currentFolderTitle) currentFolderTitle.textContent = folderName;
 
   const folderSearch = document.getElementById("folderSearch");
   const searchText = folderSearch ? folderSearch.value.trim().toLowerCase() : "";
@@ -622,7 +633,7 @@ function deleteDocumentItem(index) {
   renderDocuments();
 }
 
-// METHODS
+// ========================= METHODS =========================
 function setupMethodsModule() {
   const addMethodBtn = document.getElementById("addMethodBtn");
   const addMethodModal = document.getElementById("addMethodModal");
@@ -684,28 +695,16 @@ function setupMethodsModule() {
     });
   }
 
-  if (methodNameSearch) {
-    methodNameSearch.addEventListener("input", renderMethodsTable);
-  }
-
-  if (techniqueSearch) {
-    techniqueSearch.addEventListener("input", renderMethodsTable);
-  }
-
-  if (levelSearch) {
-    levelSearch.addEventListener("input", renderMethodsTable);
-  }
+  if (methodNameSearch) methodNameSearch.addEventListener("input", renderMethodsTable);
+  if (techniqueSearch) techniqueSearch.addEventListener("input", renderMethodsTable);
+  if (levelSearch) levelSearch.addEventListener("input", renderMethodsTable);
 
   if (prevMethodBtn) {
-    prevMethodBtn.addEventListener("click", function () {
-      alert("Previous button is working.");
-    });
+    prevMethodBtn.addEventListener("click", function () {});
   }
 
   if (nextMethodBtn) {
-    nextMethodBtn.addEventListener("click", function () {
-      alert("Next button is working.");
-    });
+    nextMethodBtn.addEventListener("click", function () {});
   }
 
   renderMethodsTable();
@@ -810,15 +809,12 @@ function renderMethodsTable() {
     const matchesName = method.methodName.toLowerCase().includes(methodNameSearch);
     const matchesTechnique = method.technique.toLowerCase().includes(techniqueSearch);
     const matchesLevel = method.levels.join(" ").toLowerCase().includes(levelSearch);
-
     return matchesName && matchesTechnique && matchesLevel;
   });
 
   if (filteredMethods.length === 0) {
     methodsTableBody.innerHTML = `<div class="empty-row">No methods found.</div>`;
-    if (methodsCountText) {
-      methodsCountText.textContent = "Showing 1 to 0 of 0 results";
-    }
+    if (methodsCountText) methodsCountText.textContent = "Showing 1 to 0 of 0 results";
     return;
   }
 
@@ -855,7 +851,7 @@ function deleteMethod(index) {
   renderMethodsTable();
 }
 
-// EXAMS
+// ========================= EXAMS =========================
 function setupExamsModule() {
   const addExamBtn = document.getElementById("addExamBtn");
   const addExamModal = document.getElementById("addExamModal");
@@ -950,7 +946,7 @@ function deleteExamType(index) {
   renderExamsTable();
 }
 
-// SIGNATURES
+// ========================= SIGNATURES =========================
 function setupSignaturesModule() {
   const addSignatureBtn = document.getElementById("addSignatureBtn");
   const addSignatureModal = document.getElementById("addSignatureModal");
@@ -1052,9 +1048,7 @@ function saveSignature() {
 
   renderSignaturesTable();
 
-  if (modal) {
-    modal.classList.remove("show");
-  }
+  if (modal) modal.classList.remove("show");
 }
 
 function renderSignaturesTable() {
@@ -1089,7 +1083,7 @@ function deleteSignature(index) {
   renderSignaturesTable();
 }
 
-// EMAIL
+// ========================= EMAIL =========================
 function setupEmailModule() {
   const authButtons = document.querySelectorAll(".auth-tab-btn, .auth-method-btn");
   const authHelpText = document.getElementById("authHelpText") || document.getElementById("authMethodHelp");
@@ -1107,22 +1101,13 @@ function setupEmailModule() {
       const type = this.getAttribute("data-auth");
 
       if (type === "basic") {
-        if (authHelpText) {
-          authHelpText.textContent =
-            "Works for most providers. For Office 365/Gmail, you'll need an 'App Password'.";
-        }
+        if (authHelpText) authHelpText.textContent = "Works for most providers. For Office 365/Gmail, you'll need an 'App Password'.";
         if (smtpPort) smtpPort.value = "587";
       } else if (type === "oauth2") {
-        if (authHelpText) {
-          authHelpText.textContent =
-            "Use OAuth2 for secure provider authentication without storing a standard password.";
-        }
+        if (authHelpText) authHelpText.textContent = "Use OAuth2 for secure provider authentication without storing a standard password.";
         if (smtpPort) smtpPort.value = "587";
       } else if (type === "graph") {
-        if (authHelpText) {
-          authHelpText.textContent =
-            "Use Microsoft Graph API to send mail without traditional SMTP delivery.";
-        }
+        if (authHelpText) authHelpText.textContent = "Use Microsoft Graph API to send mail without traditional SMTP delivery.";
         if (smtpPort) smtpPort.value = "443";
       }
     });
@@ -1176,7 +1161,7 @@ function setupEmailModule() {
   }
 }
 
-// ALERTS
+// ========================= ALERTS =========================
 function setupAlertsModule() {
   const updateScheduleBtn = document.getElementById("updateScheduleBtn");
   const addAlertTemplateBtn = document.getElementById("addAlertTemplateBtn");
@@ -1233,14 +1218,11 @@ function resetAlertTemplateForm() {
   const alertSubjectInput = document.getElementById("alertSubjectInput");
   const alertBodyEditor = document.getElementById("alertBodyEditor");
   const alertBodyInput = document.getElementById("alertBodyInput");
-  const alertBodyTextarea = document.getElementById("alertBodyInput");
   const checkboxes = document.querySelectorAll(".alertRecipientCheckbox");
 
   if (alertTypeInput) alertTypeInput.value = "Certification Expiry";
   if (alertDaysInput) alertDaysInput.value = "30";
-  if (alertSubjectInput) {
-    alertSubjectInput.value = "Notification: Certification Expiry Reminder";
-  }
+  if (alertSubjectInput) alertSubjectInput.value = "Notification: Certification Expiry Reminder";
 
   if (alertBodyEditor && alertBodyEditor.getAttribute("contenteditable") === "true") {
     alertBodyEditor.innerHTML = `
@@ -1254,19 +1236,6 @@ function resetAlertTemplateForm() {
 
   if (alertBodyInput && alertBodyEditor && alertBodyEditor.getAttribute("contenteditable") === "true") {
     alertBodyInput.value = alertBodyEditor.innerHTML.trim();
-  } else if (alertBodyTextarea && !alertBodyEditor) {
-    alertBodyTextarea.value = `Dear {{personnel_name}},
-
-This is an automated reminder that your {{item_name}} is due for expiry on {{expiry_date}}.
-Please ensure that you initiate the renewal process soon to avoid any expiration issues.
-
-Details:
-Method: {{method}}
-Level: {{level}}
-Certificate No: {{certificate_number}}
-
-Thank you,
-{{company_name}} Management`;
   }
 
   checkboxes.forEach((checkbox) => {
@@ -1293,16 +1262,13 @@ function saveAlertTemplate() {
   const type = document.getElementById("alertTypeInput")?.value || "";
   const days = document.getElementById("alertDaysInput")?.value.trim() || "";
   const subject = document.getElementById("alertSubjectInput")?.value.trim() || "";
-  const alertBodyField = document.getElementById("alertBodyInput");
-  const body = alertBodyField ? alertBodyField.value.trim() : "";
+  const body = document.getElementById("alertBodyInput")?.value.trim() || "";
   const recipientCheckboxes = document.querySelectorAll(".alertRecipientCheckbox");
   const modal = document.getElementById("addAlertTemplateModal");
 
   const recipients = [];
   recipientCheckboxes.forEach((checkbox) => {
-    if (checkbox.checked) {
-      recipients.push(checkbox.value);
-    }
+    if (checkbox.checked) recipients.push(checkbox.value);
   });
 
   if (days === "" || subject === "" || body === "") {
@@ -1325,9 +1291,7 @@ function saveAlertTemplate() {
 
   renderAlertsTable();
 
-  if (modal) {
-    modal.classList.remove("show");
-  }
+  if (modal) modal.classList.remove("show");
 }
 
 function renderAlertsTable() {
@@ -1368,7 +1332,7 @@ function deleteAlertTemplate(index) {
   renderAlertsTable();
 }
 
-// RICH TEXT EDITOR
+// ========================= RICH TEXT EDITOR =========================
 function setupRichTextEditor() {
   const toolbarButtons = document.querySelectorAll(".editor-tool-btn");
   const editor = document.getElementById("alertBodyEditor");
@@ -1410,7 +1374,526 @@ function syncEditorContent() {
   }
 }
 
-// HELPERS
+// ========================= PERSONNEL MODULE =========================
+let personnel = [
+  {
+    id: 3,
+    fName: "dharani",
+    lName: "gedela",
+    empId: "15",
+    email: "dharani@crop",
+    phone: "-",
+    dept: "",
+    loc: "vizag",
+    sup: "-",
+    status: "Active",
+    address: "-"
+  }
+];
+
+let currentPersonnelId = 3;
+
+function setupPersonnelModule() {
+  const btnAddTop = document.getElementById("btnAddTop");
+  const btnEdit = document.getElementById("btnEdit");
+  const btnModalClose = document.getElementById("btnModalClose");
+  const btnModalCancel = document.getElementById("btnModalCancel");
+  const btnModalSave = document.getElementById("btnModalSave");
+  const profilePhotoInput = document.getElementById("profilePhotoInput");
+  const btnChoosePhoto = document.getElementById("btnChoosePhoto");
+  const modalOverlay = document.getElementById("modalOverlay");
+  const form = document.getElementById("personnelForm");
+
+  if (btnAddTop) btnAddTop.addEventListener("click", () => openPersonnelModal("add"));
+  if (btnEdit) btnEdit.addEventListener("click", () => openPersonnelModal("edit"));
+  if (btnModalClose) btnModalClose.addEventListener("click", closePersonnelModal);
+  if (btnModalCancel) btnModalCancel.addEventListener("click", closePersonnelModal);
+  if (btnModalSave) btnModalSave.addEventListener("click", savePersonnelForm);
+
+  if (btnChoosePhoto && profilePhotoInput) {
+    btnChoosePhoto.addEventListener("click", () => profilePhotoInput.click());
+
+    profilePhotoInput.addEventListener("change", (e) => {
+      const photoFileName = document.getElementById("photoFileName");
+      if (!photoFileName) return;
+
+      if (e.target.files && e.target.files.length > 0) {
+        photoFileName.textContent = e.target.files[0].name;
+      } else {
+        photoFileName.textContent = "No file chosen";
+      }
+    });
+  }
+
+  if (modalOverlay) {
+    modalOverlay.addEventListener("contextmenu", (e) => {
+      e.preventDefault();
+    });
+  }
+
+  if (form) {
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      savePersonnelForm();
+    });
+  }
+
+  setupPersonnelTabs();
+  setupPersonnelSubTabs();
+  renderPersonnelList();
+  renderPersonnelDetails();
+}
+
+function getPersonnelInitials(fName, lName) {
+  let initials = "";
+  if (fName) initials += fName.charAt(0).toUpperCase();
+  if (lName) initials += lName.charAt(0).toUpperCase();
+  return initials || "U";
+}
+
+function renderPersonnelList() {
+  const listContainer = document.getElementById("personnelList");
+  if (!listContainer) return;
+
+  listContainer.innerHTML = "";
+
+  personnel.forEach((p) => {
+    const isActive = p.id === currentPersonnelId;
+    const div = document.createElement("div");
+    div.className = `person-item ${isActive ? "active" : ""}`;
+    div.onclick = () => selectPersonnel(p.id);
+
+    const initials = getPersonnelInitials(p.fName, p.lName);
+    const fullName = `${p.fName} ${p.lName}`.trim();
+    const dept = p.dept || "No Dept";
+
+    div.innerHTML = `
+      <div class="person-avatar">${escapeHtml(initials)}</div>
+      <div class="person-info">
+        <span class="person-name">${escapeHtml(fullName)}</span>
+        <span class="person-dept">${escapeHtml(dept)}</span>
+      </div>
+    `;
+
+    listContainer.appendChild(div);
+  });
+}
+
+function selectPersonnel(id) {
+  currentPersonnelId = id;
+  renderPersonnelList();
+  renderPersonnelDetails();
+}
+
+function renderPersonnelDetails() {
+  const p = personnel.find((x) => x.id === currentPersonnelId);
+  if (!p) return;
+
+  const initials = getPersonnelInitials(p.fName, p.lName);
+  const fullName = `${p.fName} ${p.lName}`.trim();
+  const dept = p.dept || "No Department";
+
+  const fields = {
+    detailAvatar: initials,
+    detailName: fullName,
+    detailDept: dept,
+    infoFirstName: p.fName || "-",
+    infoLastName: p.lName || "-",
+    infoFullName: fullName || "-",
+    infoEmpId: p.empId || "-",
+    infoEmail: p.email || "-",
+    infoPhone: p.phone || "-",
+    infoDepartmentDesc: p.dept || "-",
+    infoLocation: p.loc || "-",
+    infoSupervisor: p.sup || "-",
+    infoStatus: p.status || "Active",
+    infoAddress: p.address || "-"
+  };
+
+  Object.keys(fields).forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = fields[id];
+  });
+
+  renderEducation();
+  renderJobHistory();
+  renderExperience();
+  renderTraining();
+}
+
+function openPersonnelModal(mode = "add") {
+  const modalOverlay = document.getElementById("modalOverlay");
+  const modalTitle = document.getElementById("modalTitle");
+  const form = document.getElementById("personnelForm");
+  const photoFileName = document.getElementById("photoFileName");
+  const profilePhotoInput = document.getElementById("profilePhotoInput");
+  const editId = document.getElementById("editId");
+
+  if (!modalOverlay) return;
+
+  modalOverlay.classList.remove("hidden");
+
+  if (mode === "add") {
+    if (modalTitle) modalTitle.textContent = "Add New Personnel";
+    if (editId) editId.value = "";
+    if (form) form.reset();
+    if (photoFileName) photoFileName.textContent = "No file chosen";
+    if (profilePhotoInput) profilePhotoInput.value = "";
+  } else {
+    if (modalTitle) modalTitle.textContent = "Edit Personnel";
+    const p = personnel.find((x) => x.id === currentPersonnelId);
+
+    if (p) {
+      if (editId) editId.value = p.id;
+      setValue("fName", p.fName);
+      setValue("lName", p.lName);
+      setValue("eId", p.empId);
+      setValue("email", p.email);
+      setValue("dept", p.dept);
+      setValue("status", p.status);
+      setValue("loc", p.loc);
+      setValue("sup", p.sup);
+    }
+
+    if (photoFileName) photoFileName.textContent = "No file chosen";
+    if (profilePhotoInput) profilePhotoInput.value = "";
+  }
+}
+
+function closePersonnelModal() {
+  const modalOverlay = document.getElementById("modalOverlay");
+  const form = document.getElementById("personnelForm");
+
+  if (modalOverlay) modalOverlay.classList.add("hidden");
+  if (form) form.reset();
+}
+
+function savePersonnelForm() {
+  const form = document.getElementById("personnelForm");
+  if (form && !form.reportValidity()) return;
+
+  const editId = document.getElementById("editId")?.value || "";
+
+  const pData = {
+    fName: document.getElementById("fName")?.value || "",
+    lName: document.getElementById("lName")?.value || "",
+    empId: document.getElementById("eId")?.value || "",
+    email: document.getElementById("email")?.value || "",
+    dept: document.getElementById("dept")?.value || "",
+    status: document.getElementById("status")?.value || "Active",
+    loc: document.getElementById("loc")?.value || "",
+    sup: document.getElementById("sup")?.value || "",
+    phone: "-",
+    address: "-"
+  };
+
+  if (editId) {
+    const index = personnel.findIndex((x) => x.id == editId);
+    if (index > -1) {
+      personnel[index] = { ...personnel[index], ...pData };
+      currentPersonnelId = parseInt(editId, 10);
+    }
+  } else {
+    const newId = personnel.length ? Math.max(...personnel.map((x) => x.id)) + 1 : 1;
+    personnel.push({ id: newId, ...pData });
+    currentPersonnelId = newId;
+  }
+
+  closePersonnelModal();
+  renderPersonnelList();
+  renderPersonnelDetails();
+}
+
+function setupPersonnelTabs() {
+  const tabBtns = document.querySelectorAll(".personnel-tab-btn");
+  const tabContentTitle = document.getElementById("tabContentTitle");
+
+  tabBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      tabBtns.forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll(".personnel-tab-content").forEach((c) => c.classList.add("hidden"));
+
+      btn.classList.add("active");
+
+      const tabId = btn.getAttribute("data-ptab");
+      const target = document.getElementById("ptab-" + tabId);
+      if (target) target.classList.remove("hidden");
+
+      if (tabContentTitle) {
+        tabContentTitle.textContent = btn.textContent.trim() === "Personal Info"
+          ? "Personal Information"
+          : btn.textContent.trim();
+      }
+    });
+  });
+}
+
+function setupPersonnelSubTabs() {
+  const subTabBtns = document.querySelectorAll(".sub-tab-btn");
+  const subTabContents = document.querySelectorAll(".sub-tab-content");
+
+  subTabBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      subTabBtns.forEach((b) => b.classList.remove("active"));
+      subTabContents.forEach((c) => c.classList.add("hidden"));
+
+      btn.classList.add("active");
+      const subTabId = btn.getAttribute("data-subtab");
+      const target = document.getElementById("subtab-" + subTabId);
+      if (target) target.classList.remove("hidden");
+    });
+  });
+}
+
+function getActivePerson() {
+  const p = personnel.find((x) => x.id === currentPersonnelId);
+  if (p) {
+    if (!p.education) p.education = [];
+    if (!p.jobHistory) p.jobHistory = [];
+    if (!p.experience) p.experience = [];
+    if (!p.training) p.training = [];
+  }
+  return p;
+}
+
+function getFileName(inputId) {
+  const input = document.getElementById(inputId);
+  if (input && input.files && input.files.length > 0) return input.files[0].name;
+  return "No file";
+}
+
+function renderTable(data, tbodyId, emptyMsg, colCount, rowHTML) {
+  const tbody = document.getElementById(tbodyId);
+  if (!tbody) return;
+
+  if (!data || data.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="${colCount}" class="empty-state">${emptyMsg}</td></tr>`;
+  } else {
+    tbody.innerHTML = data.map(rowHTML).join("");
+  }
+}
+
+// ========================= EDUCATION =========================
+function openEducationModal() {
+  const modal = document.getElementById("educationModal");
+  const form = document.getElementById("educationForm");
+  if (form) form.reset();
+  if (modal) modal.classList.remove("hidden");
+}
+
+function closeEducationModal() {
+  document.getElementById("educationModal")?.classList.add("hidden");
+}
+
+function renderEducation() {
+  const p = getActivePerson();
+  if (!p) return;
+
+  renderTable(p.education, "eduTableBody", "No education records found.", 5, (edu, idx) => `
+    <tr>
+      <td>${escapeHtml(edu.degree)}</td>
+      <td>${escapeHtml(edu.school)}</td>
+      <td>${escapeHtml(edu.year)}</td>
+      <td><a href="#" style="color: var(--primary);"><i class="ph ph-file-text"></i> ${escapeHtml(edu.doc)}</a></td>
+      <td style="text-align:right;"><button class="icon-btn-small" onclick="deleteEducation(${idx})"><i class="ph ph-trash" style="color:#ef4444;"></i></button></td>
+    </tr>
+  `);
+}
+
+function saveEducation() {
+  const degree = document.getElementById("eduDegree")?.value.trim() || "";
+  const school = document.getElementById("eduSchool")?.value.trim() || "";
+  const year = document.getElementById("eduYear")?.value.trim() || "";
+
+  if (!degree || !school || !year) {
+    alert("Please fill all required fields (*).");
+    return;
+  }
+
+  const p = getActivePerson();
+  if (!p) return;
+
+  p.education.push({
+    degree,
+    school,
+    year,
+    doc: getFileName("eduDocument")
+  });
+
+  renderEducation();
+  closeEducationModal();
+}
+
+function deleteEducation(idx) {
+  const p = getActivePerson();
+  if (!p) return;
+  p.education.splice(idx, 1);
+  renderEducation();
+}
+
+// ========================= JOB HISTORY =========================
+function openJobHistoryModal() {
+  const modal = document.getElementById("jobHistoryModal");
+  const form = document.getElementById("jobHistoryForm");
+  const endDate = document.getElementById("jhEndDate");
+  const currentEmp = document.getElementById("jhCurrentEmp");
+
+  if (form) form.reset();
+  if (endDate) {
+    endDate.disabled = false;
+    endDate.style.opacity = "1";
+  }
+  if (currentEmp) currentEmp.checked = false;
+  if (modal) modal.classList.remove("hidden");
+}
+
+function closeJobHistoryModal() {
+  document.getElementById("jobHistoryModal")?.classList.add("hidden");
+}
+
+document.addEventListener("change", function (e) {
+  if (e.target && e.target.id === "jhCurrentEmp") {
+    const jhEndDate = document.getElementById("jhEndDate");
+    if (!jhEndDate) return;
+
+    if (e.target.checked) {
+      jhEndDate.value = "Present";
+      jhEndDate.disabled = true;
+      jhEndDate.style.opacity = "0.5";
+    } else {
+      jhEndDate.value = "";
+      jhEndDate.disabled = false;
+      jhEndDate.style.opacity = "1";
+    }
+  }
+});
+
+function renderJobHistory() {
+  const p = getActivePerson();
+  if (!p) return;
+
+  renderTable(p.jobHistory, "jhTableBody", "No job history found.", 5, (jh, idx) => `
+    <tr>
+      <td>${escapeHtml(jh.company)}</td>
+      <td>${escapeHtml(jh.position)}</td>
+      <td>${escapeHtml(jh.fromDate)} - ${escapeHtml(jh.endDate)}</td>
+      <td><a href="#" style="color: var(--primary);"><i class="ph ph-file-text"></i> ${escapeHtml(jh.doc)}</a></td>
+      <td style="text-align:right;"><button class="icon-btn-small" onclick="deleteJobHistory(${idx})"><i class="ph ph-trash" style="color:#ef4444;"></i></button></td>
+    </tr>
+  `);
+}
+
+function saveJobHistory() {
+  const company = document.getElementById("jhCompany")?.value.trim() || "";
+  const position = document.getElementById("jhPosition")?.value.trim() || "";
+  const fromDate = document.getElementById("jhFromDate")?.value.trim() || "";
+  let endDate = document.getElementById("jhEndDate")?.value.trim() || "";
+  const currentEmp = document.getElementById("jhCurrentEmp");
+
+  if (currentEmp?.checked) endDate = "Present";
+
+  if (!company || !position || !fromDate || !endDate) {
+    alert("Please fill all required fields (*).");
+    return;
+  }
+
+  const p = getActivePerson();
+  if (!p) return;
+
+  p.jobHistory.push({
+    company,
+    position,
+    fromDate,
+    endDate,
+    doc: getFileName("jhDocument")
+  });
+
+  renderJobHistory();
+  closeJobHistoryModal();
+}
+
+function deleteJobHistory(idx) {
+  const p = getActivePerson();
+  if (!p) return;
+  p.jobHistory.splice(idx, 1);
+  renderJobHistory();
+}
+
+// ========================= EXPERIENCE =========================
+function openExperienceModal() {
+  const modal = document.getElementById("experienceModal");
+  const form = document.getElementById("experienceForm");
+  if (form) form.reset();
+  if (modal) modal.classList.remove("hidden");
+}
+
+function closeExperienceModal() {
+  document.getElementById("experienceModal")?.classList.add("hidden");
+}
+
+function renderExperience() {
+  const p = getActivePerson();
+  if (!p) return;
+
+  renderTable(p.experience, "expTableBody", "No experience records found.", 3, (exp, idx) => `
+    <tr>
+      <td><strong>${escapeHtml(exp.method)}</strong></td>
+      <td>${escapeHtml(exp.hours)} hrs</td>
+      <td style="text-align:right;"><button class="icon-btn-small" onclick="deleteExperience(${idx})"><i class="ph ph-trash" style="color:#ef4444;"></i></button></td>
+    </tr>
+  `);
+}
+
+function saveExperience() {
+  const method = document.getElementById("expMethod")?.value.trim() || "";
+  const hours = document.getElementById("expHours")?.value.trim() || "";
+
+  if (!method || !hours) {
+    alert("Please fill all required fields (*).");
+    return;
+  }
+
+  const p = getActivePerson();
+  if (!p) return;
+
+  p.experience.push({ method, hours });
+  renderExperience();
+  closeExperienceModal();
+}
+
+function deleteExperience(idx) {
+  const p = getActivePerson();
+  if (!p) return;
+  p.experience.splice(idx, 1);
+  renderExperience();
+}
+
+// ========================= TRAINING =========================
+function openTrainingModal() {
+  const modal = document.getElementById("trainingModal");
+  const form = document.getElementById("trainingForm");
+  if (form) form.reset();
+  if (modal) modal.classList.remove("hidden");
+}
+
+function closeTrainingModal() {
+  document.getElementById("trainingModal")?.classList.add("hidden");
+}
+
+function renderTraining() {
+  // ready for future training table rendering
+}
+
+function saveTraining() {
+  closeTrainingModal();
+}
+
+// ========================= HELPERS =========================
+function setValue(id, value) {
+  const el = document.getElementById(id);
+  if (el) el.value = value || "";
+}
+
 function escapeHtml(text) {
   return String(text)
     .replaceAll("&", "&amp;")
@@ -1424,50 +1907,4 @@ function jsEscape(text) {
   return String(text)
     .replaceAll("\\", "\\\\")
     .replaceAll("'", "\\'");
-}
-const profileBtn = document.getElementById("profileBtn");
-const profileDropdown = document.getElementById("profileDropdown");
-const logoutBtn = document.getElementById("logoutBtn");
-
-if (profileBtn && profileDropdown) {
-  profileBtn.addEventListener("click", function (e) {
-    e.stopPropagation();
-    profileDropdown.classList.toggle("show");
-  });
-
-  document.addEventListener("click", function () {
-    profileDropdown.classList.remove("show");
-  });
-}
-
-if (logoutBtn) {
-  logoutBtn.addEventListener("click", function () {
-    window.location.href = "index.html"; // go back to login
-  });
-}
-function setupProfileDropdown() {
-  const profileBtn = document.getElementById("profileBtn");
-  const profileDropdown = document.getElementById("profileDropdown");
-  const logoutBtn = document.getElementById("logoutBtn");
-
-  if (profileBtn && profileDropdown) {
-    profileBtn.addEventListener("click", function (e) {
-      e.stopPropagation();
-      profileDropdown.classList.toggle("show");
-    });
-
-    profileDropdown.addEventListener("click", function (e) {
-      e.stopPropagation();
-    });
-
-    document.addEventListener("click", function () {
-      profileDropdown.classList.remove("show");
-    });
-  }
-
-  if (logoutBtn) {
-    logoutBtn.addEventListener("click", function () {
-      window.location.href = "index.html";
-    });
-  }
 }
